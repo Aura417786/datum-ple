@@ -188,6 +188,7 @@ class Project:
         self.book = SourceBook(session.instruction)
         self.winner = None
         self.contract = None
+        self.quick_mark = None
         self.history = []
         self.issue = ""
         self.last_trial = None
@@ -236,6 +237,7 @@ class Project:
                     "existing targets and checks are frozen. Use extend to add missing files or checks."
                 )
         self.contract = new
+        self.quick_mark = None
         if self.winner:
             self.session.final_message = self.summary()
         return {"contract": new.mark[:16], **new.describe()}

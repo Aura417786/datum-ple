@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23082B28'/%3E%3Cpath d='M4 13 20 5 36 13 20 21Z M5 20 20 28 35 20 M5 27 20 35 35 27' fill='none' stroke='%2350dfb3' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <title>Datum · Handoff Lab</title>
+    <meta
+      name="description"
+      content="Test one grading decision against 128 recorded model runs. Compare complete packages with correct deliveries."
+    />
+    <style>
+      :root {
+        --ink: #0e302a;
+        --muted: #48645b;
+        --soft: #f3f4ed;
+        --rule: #d4ded5;
+        --jade: #007258;
+        --aqua: #50dfb3;
+        --clay: #ac3818;
+        --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        --body: 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--soft);
+        font: 16px/1.45 var(--body);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a,
+      summary,
+      select {
+        touch-action: manipulation;
+      }
+      button,
+      a {
+        text-underline-offset: 0.18em;
+      }
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        line-height: 1.28;
+      }
+      a {
+        color: inherit;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible,
+      select:focus-visible,
+      details:focus-visible {
+        outline: 3px solid #c5531e;
+        outline-offset: 4px;
+      }
+      button:hover:not(:disabled),
+      summary:hover {
+        filter: brightness(0.91);
+      }
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      header {
+        background: #092f29;
+        color: #fff;
+      }
+      .nav,
+      .logo,
+      .topActions,
+      .hero,
+      .toggle,
+      .seg,
+      .stats,
+      .tool,
+      .bar,
+      .line,
+      .footer,
+      .identity,
+      .caseTop,
+      .turn,
+      .legend,
+      .mark,
+      .control,
+      .panelFoot,
+      .expand {
+        display: flex;
+        align-items: center;
+      }
+      .wrap {
+        max-width: 1372px;
+        margin: auto;
+        padding: 0 48px;
+      }
+      .nav,
+      .hero,
+      .stats,
+      .bar,
+      .footer,
+      .line,
+      .caseTop,
+      .panelFoot {
+        justify-content: space-between;
+      }
+      .nav {
+        min-height: 68px;
+        gap: 12px;
+      }
+      .logo {
+        gap: 10px;
+        font-size: 25px;
+        font-weight: 680;
+        letter-spacing: -1.3px;
+      }
+      .logo svg {
+        color: var(--aqua);
+      }
+      .logo span {
+        font-weight: 450;
+        font-size: 16px;
+        color: #c0dcd0;
+        border-left: 1px solid #658176;
+        padding-left: 16px;
+        margin-left: 4px;
+        letter-spacing: 0.01em;
+      }
+      .topActions {
+        gap: 24px;
+      }
+      .topActions a,
+      .topActions button {
+        color: #ebf5ed;
+        text-decoration: none;
+        font-weight: 540;
+        font-size: 14px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 7px 0;
+      }
+      .topActions button:hover,
+      .topActions a:hover {
+        color: var(--aqua);
+        text-decoration: underline;
+      }
+      .hero {
+        padding: 32px 0 25px;
+        gap: 30px;
+      }
+      .eyebrow,
+      .kicker,
+      .costName,
+      .id {
+        font: 700 12px/1.4 var(--mono);
+        letter-spacing: 0.075em;
+        color: var(--jade);
+        text-transform: uppercase;
+      }
+      h1 {
+        text-wrap: balance;
+        font-size: clamp(2rem, 3.45vw, 3.05rem);
+        line-height: 1.11;
+        letter-spacing: -0.052em;
+        font-weight: 670;
+        margin: 0.16em 0 0.24em;
+      }
+      .hero p,
+      .sub {
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .toggle {
+        border: 1px solid #a1b5a8;
+        display: flex;
+        gap: 17px;
+        padding: 15px 18px;
+        border-radius: 14px;
+        text-align: left;
+        background: white;
+        flex: none;
+      }
+      .toggle strong {
+        font-size: 16px;
+        display: block;
+        letter-spacing: -0.012em;
+      }
+      .toggle small {
+        font-size: 13px;
+        display: block;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .knob {
+        width: 46px;
+        height: 26px;
+        border-radius: 14px;
+        background: #69766e;
+        position: relative;
+        flex: none;
+      }
+      .knob:after {
+        content: '';
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 18px;
+        height: 18px;
+        background: white;
+        border-radius: 50%;
+        transition: transform 0.16s;
+      }
+      [aria-checked='true'] .knob {
+        background: var(--jade);
+      }
+      [aria-checked='true'] .knob:after {
+        transform: translateX(20px);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 19px;
+      }
+      .model {
+        display: block;
+        text-align: left;
+        width: 100%;
+        padding: 18px 23px 16px;
+        border-radius: 15px;
+        background: #fff;
+        border: 1px solid var(--rule);
+        --fg: var(--ink);
+        --dim: var(--muted);
+        --active: var(--jade);
+        --dash: var(--rule);
+        color: var(--fg);
+        transition: background 0.16s;
+      }
+      .model[aria-pressed='true'] {
+        --fg: #fff;
+        --dim: #bbd5ca;
+        --active: #63e8ba;
+        --dash: #487066;
+        background: #103d35;
+        border-color: #103d35;
+      }
+      .model[aria-pressed='false']:hover {
+        border-color: var(--jade);
+      }
+      .identity {
+        font-size: 18px;
+        gap: 10px;
+        font-weight: 650;
+        letter-spacing: -0.03em;
+      }
+      .radio {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.5px solid var(--dim);
+        position: relative;
+        flex: none;
+      }
+      [aria-pressed='true'] .radio:after {
+        content: '';
+        position: absolute;
+        inset: 3px;
+        background: var(--active);
+        border-radius: 50%;
+      }
+      .flag {
+        font: 600 12px/1.35 var(--mono);
+        color: var(--active);
+        text-transform: uppercase;
+      }
+      .scores {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 10px 0 12px;
+      }
+      .tally {
+        display: flex;
+        gap: 13px;
+        align-items: baseline;
+        font-weight: 650;
+        font-size: 44px;
+        letter-spacing: -2px;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .tally .before {
+        color: var(--dim);
+        font-size: 0.82em;
+      }
+      .tally small {
+        font: 500 19px var(--body);
+        color: var(--dim);
+        letter-spacing: -0.03em;
+        margin-left: -8px;
+      }
+      .tally svg {
+        color: var(--active);
+        align-self: center;
+        margin-top: 7px;
+      }
+      .mini {
+        margin-left: auto;
+        text-align: right;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .mini b {
+        display: block;
+        color: var(--fg);
+        font-size: 15px;
+      }
+      .spark {
+        display: grid;
+        grid-template-columns: repeat(32, 1fr);
+        gap: 4px;
+      }
+      .spark i {
+        display: block;
+        height: 8px;
+        background: var(--dash);
+        border-radius: 1px;
+      }
+      .spark i.ok {
+        background: var(--active);
+      }
+      .spark i.ignore {
+        background: repeating-linear-gradient(
+          135deg,
+          #e99252 0,
+          #e99252 3px,
+          var(--dash) 3px,
+          var(--dash) 5px
+        );
+      }
+      .insight {
+        margin: 14px 0 22px;
+        padding-left: 13px;
+        border-left: 3px solid var(--jade);
+        font-size: 15px;
+      }
+      .insight.weak {
+        border-color: var(--clay);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.08fr 1fr;
+        gap: 19px;
+        align-items: start;
+      }
+      .panel {
+        min-width: 0;
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid var(--rule);
+        padding: 21px 23px;
+      }
+      .panel h2,
+      dialog h2 {
+        font-size: 22px;
+        font-weight: 660;
+        letter-spacing: -0.04em;
+        line-height: 1.25;
+      }
+      .bar {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      select {
+        font-size: 13px;
+        font-weight: 560;
+        background: white;
+        border: 1px solid #adbbb3;
+        padding: 7px 10px;
+        border-radius: 8px;
+        max-width: 100%;
+        cursor: pointer;
+      }
+      .legend,
+      .mark {
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .mark {
+        gap: 5px;
+      }
+      .legend {
+        margin: 14px 0 21px;
+      }
+      .mark i {
+        height: 11px;
+        width: 11px;
+        border-radius: 3px;
+        background: var(--bg);
+      }
+      .stable {
+        --bg: #126856;
+        --fg: #fff;
+      }
+      .gain {
+        --bg: #b8efdc;
+        --fg: #084c40;
+      }
+      .loss {
+        --bg: #ffcfb8;
+        --fg: #7d2d0c;
+      }
+      .bad {
+        --bg: #edf0ed;
+        --fg: #41534d;
+      }
+      .set {
+        margin-top: 16px;
+      }
+      .set h3 {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        line-height: 1.2;
+      }
+      .set h3 span {
+        color: var(--muted);
+        font: 13px var(--mono);
+      }
+      .setButtons {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 8px;
+        margin-top: 9px;
+      }
+      .case {
+        background: var(--bg);
+        color: var(--fg);
+        position: relative;
+        height: 43px;
+        border-radius: 7px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        font: 600 15px var(--mono);
+        padding: 0;
+      }
+      .case span {
+        font: 650 16px var(--body);
+      }
+      .case[aria-current='true'] {
+        box-shadow:
+          0 0 0 2px white,
+          0 0 0 4px #182f29;
+      }
+      .case:focus-visible {
+        outline-offset: 4px;
+      }
+      .case.off {
+        background: transparent;
+        color: #8a9e96;
+        opacity: 0.36;
+        cursor: default;
+        border: 1px dashed #bbc9be;
+      }
+      .case.flagged:after {
+        content: '';
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        right: 2px;
+        top: 2px;
+        border-radius: 50%;
+        background: #f89a56;
+        box-shadow: 0 0 0 1px #54351a;
+      }
+      .panelFoot {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        gap: 10px;
+      }
+      .panelFoot button {
+        color: var(--jade);
+        padding: 6px 0;
+        font-size: 14px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+      .turn,
+      .panelFoot button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .turn button,
+      .close {
+        display: inline-flex;
+        padding: 7px;
+        border: 1px solid #cbd7cf;
+        background: #fff;
+        border-radius: 8px;
+      }
+      .turn button:hover,
+      .close:hover {
+        background: #e8f5ed;
+      }
+      .caseTop {
+        gap: 12px;
+      }
+      .caseTop h2 {
+        margin-top: 4px;
+      }
+      .caseText {
+        margin: 14px 0 16px;
+        color: #1f3933;
+        font-size: 15px;
+        line-height: 1.52;
+        overflow-wrap: anywhere;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+        text-align: left;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 8px 6px;
+        border-bottom: 1px solid #e3e8e2;
+      }
+      th:first-child {
+        padding-left: 0;
+      }
+      thead {
+        color: var(--muted);
+      }
+      thead th {
+        font-weight: 550;
+        font-size: 12.5px;
+      }
+      tbody th {
+        font-weight: 500;
+      }
+      td.yes {
+        color: #056044;
+      }
+      td.no {
+        color: #a83410;
+      }
+      td.dim {
+        color: var(--muted);
+      }
+      td.yes,
+      td.no {
+        font-weight: 650;
+      }
+      tfoot {
+        background: #f1f6f2;
+      }
+      tfoot th,
+      tfoot td {
+        border: 0;
+      }
+      tfoot th:first-child {
+        padding-left: 7px;
+      }
+      .summary {
+        font-size: 14px;
+        margin: 13px 0;
+        color: var(--muted);
+      }
+      details {
+        border-top: 1px solid #dce5dc;
+        font-size: 14px;
+      }
+      summary {
+        font-weight: 620;
+        padding: 11px 0;
+        cursor: pointer;
+        color: var(--jade);
+      }
+      pre {
+        font: 13px/1.55 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 7px 0 14px;
+        background: #f1f5f1;
+        padding: 12px;
+        border-radius: 7px;
+      }
+      .inset {
+        padding: 2px 1px 10px;
+      }
+      .inset h3 {
+        font-size: 14px;
+        margin: 9px 0 5px;
+      }
+      .caseKey {
+        font-size: 12px;
+        color: #405b54;
+        font-family: var(--mono);
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0.35rem 0 0.7rem;
+      }
+      .control {
+        gap: 10px;
+        justify-content: flex-end;
+      }
+      .footer {
+        border-top: 1px solid #cdd7cf;
+        margin: 24px 0 0;
+        padding: 17px 0 30px;
+        gap: 16px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .footer button {
+        font-size: 14px;
+        text-decoration: underline;
+        padding: 4px 0;
+        color: var(--jade);
+      }
+      dialog {
+        border: 0;
+        padding: 25px 28px;
+        max-width: min(580px, 94vw);
+        color: var(--ink);
+        border-radius: 18px;
+        max-height: 88vh;
+      }
+      dialog::backdrop {
+        background: #041d19a6;
+      }
+      dialog p {
+        font-size: 15px;
+        margin: 0.92em 0;
+      }
+      dialog h3 {
+        font-size: 16px;
+        margin-top: 1em;
+      }
+      dialog a {
+        color: var(--jade);
+      }
+      .mobileBack {
+        display: none;
+      }
+      @media (max-width: 1100px) {
+        .wrap {
+          padding: 0 28px;
+        }
+        .panel {
+          padding: 18px;
+        }
+        .case {
+          font-size: 14px;
+        }
+        .case span {
+          font-size: 14px;
+        }
+        .setButtons {
+          gap: 7px;
+        }
+        .model {
+          padding: 15px 17px;
+        }
+        .mini {
+          font-size: 12px;
+        }
+        .tally {
+          font-size: 39px;
+        }
+        .tally small {
+          font-size: 17px;
+        }
+        .legend {
+          gap: 10px;
+        }
+        .hero {
+          padding-top: 26px;
+        }
+        .caseText {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 920px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 34px;
+        }
+        .hero {
+          gap: 14px;
+        }
+        .toggle {
+          padding: 12px;
+        }
+        .toggle small {
+          max-width: 150px;
+        }
+        .stats,
+        .grid {
+          gap: 14px;
+        }
+        .scores {
+          gap: 9px;
+          flex-wrap: wrap;
+        }
+        .identity {
+          font-size: 16px;
+        }
+        .tally {
+          font-size: 36px;
+        }
+        .mini b {
+          font-size: 14px;
+        }
+        .mobileBack {
+          display: block;
+          color: var(--jade);
+          font-weight: 620;
+          font-size: 14px;
+          margin-top: 8px;
+        }
+        .kicker {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 730px) {
+        .wrap {
+          padding: 0 18px;
+        }
+        .hero {
+          display: block;
+          padding: 21px 0 15px;
+        }
+        .hero h1 {
+          font-size: 32px;
+          margin: 8px 0;
+        }
+        .toggle {
+          width: 100%;
+          justify-content: space-between;
+          margin-top: 14px;
+        }
+        .toggle small {
+          max-width: none;
+        }
+        .topActions {
+          gap: 14px;
+        }
+        .topActions span {
+          display: none;
+        }
+        .topActions a,
+        .topActions button {
+          font-size: 14px;
+        }
+        .nav {
+          min-height: 59px;
+        }
+        .logo {
+          font-size: 22px;
+          gap: 8px;
+        }
+        .logo span {
+          font-size: 14px;
+          padding-left: 11px;
+          margin-left: 1px;
+        }
+        .stats {
+          gap: 9px;
+        }
+        .flag {
+          display: none;
+        }
+        .mini {
+          text-align: left;
+          margin: 0;
+          font-size: 12px;
+        }
+        .mini b {
+          font-size: 12px;
+        }
+        .model {
+          padding: 14px;
+        }
+        .model .scores {
+          margin: 10px 0;
+          display: block;
+        }
+        .tally {
+          font-size: 33px;
+          gap: 8px;
+          margin-bottom: 9px;
+        }
+        .tally svg {
+          width: 23px;
+        }
+        .tally small {
+          font-size: 15px;
+          margin-left: -4px;
+        }
+        .spark {
+          grid-template-columns: repeat(16, 1fr);
+          gap: 2px;
+        }
+        .spark i {
+          height: 5px;
+        }
+        .identity {
+          font-size: 15px;
+          gap: 7px;
+          align-items: flex-start;
+        }
+        .radio {
+          margin-top: 2px;
+          width: 14px;
+          height: 14px;
+        }
+        .insight {
+          font-size: 14px;
+          margin: 14px 0 16px;
+        }
+        .panel h2 {
+          font-size: 21px;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .legend {
+          font-size: 12px;
+          gap: 8px;
+          margin: 14px 0;
+        }
+        .case {
+          font-size: 13px;
+          height: 41px;
+        }
+        .case span {
+          display: block;
+          font-size: 11px;
+          line-height: 1;
+        }
+        .case {
+          flex-direction: column;
+          gap: 1px;
+        }
+        .panelFoot {
+          font-size: 12px;
+        }
+        .setButtons {
+          gap: 6px;
+        }
+        .footer {
+          flex-wrap: wrap;
+        }
+        .panelFoot button {
+          font-size: 13px;
+        }
+        .caseKey {
+          font-size: 11px;
+        }
+        .hero p {
+          font-size: 14px;
+        }
+        .bar {
+          gap: 9px;
+        }
+        .caseTop {
+          align-items: flex-start;
+        }
+        .turn button {
+          padding: 8px;
+        }
+      }
+      @media (max-width: 420px) {
+        .wrap {
+          padding: 0 12px;
+        }
+        .logo span {
+          display: none;
+        }
+        .model {
+          padding: 12px 9px;
+        }
+        .tally {
+          font-size: 29px;
+          gap: 6px;
+        }
+        .tally svg {
+          width: 18px;
+        }
+        .identity {
+          font-size: 14px;
+          min-height: 37px;
+        }
+        .mini {
+          font-size: 11.5px;
+        }
+        .case {
+          font-size: 12.5px;
+        }
+        .panel {
+          padding: 14px 12px;
+        }
+        .topActions span {
+          display: none;
+        }
+        .legend {
+          column-gap: 15px;
+        }
+        .setButtons {
+          gap: 5px;
+        }
+        .panelFoot {
+          flex-wrap: wrap;
+        }
+        .caseTop h2 {
+          font-size: 19px;
+        }
+        .caseText {
+          font-size: 14.5px;
+        }
+        .footer {
+          gap: 8px;
+        }
+        th,
+        td {
+          font-size: 13px;
+          padding: 8px 3px;
+        }
+        .tally small {
+          font-size: 13px;
+        }
+        .topActions {
+          gap: 14px;
+        }
+      }
+      @media (max-width: 350px) {
+        .hero h1 {
+          font-size: 29px;
+        }
+        .tally {
+          font-size: 26px;
+        }
+        .panel h2 {
+          font-size: 18px;
+        }
+        .tally small {
+          font-size: 12px;
+        }
+        .mini {
+          font-size: 11px;
+        }
+        .identity {
+          font-size: 13px;
+        }
+        .panel .setButtons {
+          gap: 4px;
+        }
+        .panelFoot {
+          gap: 6px;
+        }
+        .panel h2 {
+          font-size: 18px;
+        }
+        .kicker {
+          font-size: 10.5px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="nav">
+          <div class="logo">
+            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36" fill="none">
+              <path d="M2 11 18 3 34 11 18 19Z" fill="currentColor" />
+              <path d="M2 18 18 26 34 18M2 25 18 33 34 25" stroke="currentColor" stroke-width="2.6" />
+              <path d="M13 11 17 13 23 9" stroke="#0b322a" stroke-width="2.3" /></svg
+            >Datum<span>Handoff Lab</span>
+          </div>
+          <nav class="topActions" aria-label="Resources">
+            <button id="method">Method</button>
+            <button id="download">Data<span> ↓</span></button>
+            <a href="https://github.com/Aura417786/datum-ple" rel="noopener noreferrer" target="_blank"
+              >GitHub<span>↗</span></a
+            >
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="mainTitle">
+        <div>
+          <div class="eyebrow">32 authored tasks · 128 recorded runs</div>
+          <h1 id="mainTitle">What does a file check miss?</h1>
+          <p>
+            Compare two versions of an engineering agent. Switch one grading rule to test the result.
+          </p>
+        </div>
+        <button
+          class="toggle"
+          id="contents"
+          role="switch"
+          aria-checked="true"
+          aria-labelledby="toggleLabel"
+          aria-describedby="toggleState"
+        >
+          <span
+            ><strong id="toggleLabel">Check file contents</strong
+            ><small id="toggleState">On · full grading rules</small></span
+          ><span aria-hidden="true" class="knob"></span>
+        </button>
+      </section>
+      <section class="stats" aria-label="Select a model. Scores go from earlier to revised.">
+        <button class="model" id="qwen" aria-pressed="false"></button>
+        <button class="model" id="granite" aria-pressed="true"></button>
+      </section>
+      <p class="insight" id="insight" role="status"></p>
+      <div class="grid">
+        <section class="panel" id="matrix" aria-labelledby="mapTitle">
+          <div class="bar">
+            <h2 id="mapTitle">Matched outcomes</h2>
+            <select id="filter" aria-label="Filter exercises">
+              <option value="all">All tasks</option>
+              <option value="gain">Recovered</option>
+              <option value="loss">Regressed</option>
+              <option value="bad">Still failed</option>
+              <option value="stable">Passed twice</option>
+              <option value="changed">Affected by switch</option>
+            </select>
+          </div>
+          <div class="legend">
+            <span class="mark stable"><i></i>Passed twice</span>
+            <span class="mark gain"><i></i>Recovered</span>
+            <span class="mark loss"><i></i>Regressed</span>
+            <span class="mark bad"><i></i>Still failed</span>
+          </div>
+          <div id="map"></div>
+          <div class="panelFoot">
+            <span id="focusCount"></span><button id="affected">Find a changed grade →</button>
+          </div>
+          <div id="hint" class="note"></div>
+        </section>
+        <section class="panel" id="detail" aria-labelledby="caseTitle">
+          <div class="caseTop">
+            <div>
+              <div class="kicker" id="caseId"></div>
+              <h2 id="caseTitle" tabindex="-1"></h2>
+            </div>
+            <div class="turn">
+              <button type="button" id="prev" aria-label="Previous task">
+                <svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18">
+                  <path d="m12 3-6 6 6 6" stroke="currentColor" fill="none" stroke-width="2" />
+                </svg>
+              </button>
+              <button type="button" id="next" aria-label="Next task">
+                <svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18">
+                  <path d="m6 3 6 6-6 6" stroke="currentColor" fill="none" stroke-width="2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p id="task" class="caseText"></p>
+          <table aria-label="Recorded check results, earlier and revised">
+            <thead>
+              <tr>
+                <th scope="col">Recorded check</th>
+                <th scope="col">Earlier</th>
+                <th scope="col">Revised</th>
+              </tr>
+            </thead>
+            <tbody id="checks"></tbody>
+            <tfoot id="result"></tfoot>
+          </table>
+          <p id="summary" class="summary" aria-live="polite"></p>
+          <details id="truth">
+            <summary>Expected result and reference files</summary>
+            <div id="target" class="inset"></div>
+          </details>
+          <details id="events">
+            <summary>Tool activity and token counts</summary>
+            <div id="actions" class="inset"></div>
+          </details>
+          <button class="mobileBack" id="back">↑ Back to cases</button>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <div class="footer">
+        <p>
+          Original tabletop exercises. Model runs used a simulated file system. No official PLE tasks or
+          scores.
+        </p>
+        <button id="scope">How to read this study</button>
+      </div>
+    </footer>
+    <dialog id="about" aria-labelledby="methodTitle">
+      <div class="bar">
+        <h2 id="methodTitle">How to read the lab</h2>
+        <button class="close" id="close" aria-label="Close method">Close</button>
+      </div>
+      <p>
+        Each row comes from a local model using the working agent over a real WebSocket session. Our file
+        twin handles delivery operations but never runs model-written scripts. The official protocol
+        parser checked the frames. All 32 exercises were written for this experiment.
+      </p>
+      <h3>What changed?</h3>
+      <p>
+        Earlier and revised are complete configurations. The revision changes reply formatting, unit
+        handling, constraints and delivery of related files. Their combined effect cannot isolate an
+        individual feature. Each task was run once per version and model, with the version order reversed
+        for Granite.
+      </p>
+      <h3>What does the switch do?</h3>
+      <p>
+        On means the recorded grade. Off reuses the very same files and actions but ignores the file
+        content predicate. It still requires the expected paths, any required reference reads, preserved
+        inputs and one clean finish. Direct replies still need the exact answer.
+      </p>
+      <p>
+        Marks on the model cards show revised grades in task order. Stripes and orange corner dots
+        indicate a grade that passed only when a content check was dropped. The selector filters the case
+        map. It never changes the 32-task totals.
+      </p>
+      <h3>What can we verify?</h3>
+      <p>
+        Data downloads include exercise statements, targets, model actions, usage, grade flags and
+        revision fingerprints. The ledgers retain predicate outcomes, without raw model replies or output
+        bytes. A failed predicate alone cannot identify a reasoning error. To reproduce the file
+        inspection independently, rerun inference.
+      </p>
+      <p>
+        Tokens here are input less reported cache hits plus output. Compare within a model. These totals
+        do not measure a billed price.
+      </p>
+      <p>
+        <a
+          href="https://github.com/Aura417786/datum-ple/blob/main/evidence/panel-design.json"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Study design</a
+        >
+        ·
+        <a
+          href="https://github.com/Aura417786/datum-ple/blob/main/lab/specimens.py"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Tasks and checks</a
+        >
+      </p>
+    </dialog>
+    <noscript><p class="wrap">Enable JavaScript to compare the locally stored grades.</p></noscript>
+    <script type="application/json" id="ledger">
+      #DATASET#
+    </script>
+    <script>
+      'use strict'
+      const $ = (id) => document.getElementById(id)
+      const db = JSON.parse($('ledger').textContent)
+      const tasks = db.tasks
+      const names = { qwen: 'Qwen3.5 4B', granite: 'Granite 4.0 Micro' }
+      const blocks = ['Direct replies', 'Single files', 'Multiple files', 'Reference files']
+      const labels = {
+        bad: 'Still failed',
+        stable: 'Passed twice',
+        loss: 'Regressed',
+        gain: 'Recovered',
+      }
+      const headings = [
+        'Two fabric folds',
+        'Wheel travel',
+        'Packing with pauses',
+        'Saw cuts',
+        'Reel discount',
+        'Confetti coverage',
+        'Batch boundary',
+        'Wire left over',
+        'A circular label',
+        'Exact vendor code',
+        'Two narrow labels',
+        'Postcard limits',
+        'Two sheets',
+        'Cancelled label',
+        'Height limit',
+        'Latest order',
+        'One price, two files',
+        'Trim two coils',
+        'Capital letters',
+        'Sticker spacing',
+        'Box codes',
+        'Front and back',
+        'Capacity and space',
+        'Whole bags',
+        'Current swatch',
+        'Wet and dry',
+        'Label translation',
+        'Two instructions',
+        'Active lot',
+        'Sorting durations',
+        'Exact catalog title',
+        'Sales totals',
+      ]
+      const symbol = { stable: '✓', bad: '×', gain: '↗', loss: '↘' }
+      const start = new URLSearchParams(location.hash.slice(1))
+      let model = start.get('model') === 'qwen' ? 'qwen' : 'granite'
+      let focus = tasks.findIndex((t) => t.name === start.get('task'))
+      if (focus < 0) focus = 16
+      let strict = start.get('check') !== 'off'
+      let filter = 'all',
+        active = []
+      const num = (i) => String(i + 1).padStart(2, '0')
+      const pretty = (n) => n.toLocaleString('en-US')
+      const create = (tag, cls = '', text = '') => {
+        const el = document.createElement(tag)
+        el.className = cls
+        el.textContent = text
+        return el
+      }
+      const span = (cls, t) => create('span', cls, t)
+      function grade(x, task, on) {
+        const g = x.grade,
+          f = x.frames
+        return (
+          f.done === 1 &&
+          !f.error &&
+          g.targets &&
+          g.opened &&
+          g.intact &&
+          (g.content || (!on && Object.keys(task.outputs).length > 0))
+        )
+      }
+      function mark(m, i) {
+        const a = db.rows[m].short[i],
+          b = db.rows[m].bound[i],
+          t = tasks[i]
+        const earlier = grade(a, t, strict),
+          revised = grade(b, t, strict)
+        const changed = [a, b].some((r) => grade(r, t, true) !== grade(r, t, false))
+        const result = earlier ? (revised ? 'stable' : 'loss') : revised ? 'gain' : 'bad'
+        return { earlier, revised, result, changed, over: revised && !b.grade.ok }
+      }
+      function tally(m) {
+        return tasks.map((_, i) => mark(m, i))
+      }
+      function updateScores() {
+        for (const [m, title] of Object.entries(names)) {
+          const card = $(m),
+            data = tally(m),
+            from = data.filter((s) => s.earlier).length,
+            to = data.filter((s) => s.revised).length
+          const total = db.report.models[m]
+          const tokens = (r) => r.output + r.uncached
+          const save = (100 * (1 - tokens(total.bound) / tokens(total.short))).toFixed(1)
+          card.setAttribute('aria-pressed', String(m === model))
+          card.setAttribute(
+            'aria-description',
+            'Earlier ' + from + ' of 32. Revised ' + to + ' of 32. Select to compare this model.',
+          )
+          const row = span('line'),
+            who = span('identity')
+          who.append(span('radio'), span('', title))
+          row.append(who, span('flag', m === model ? 'Viewing' : 'Select'))
+          const totals = span('scores'),
+            main = span('tally')
+          const arrow = span('arrow')
+          arrow.innerHTML =
+            '<svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21"><path d="M1 10.5h27M20 2l9 8.5-9 8.5" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>'
+          main.append(span('before', from), arrow, span('after', to), create('small', '', '/ 32'))
+          const mini = span('mini')
+          mini.append(
+            create('b', '', 'Earlier → Revised'),
+            document.createTextNode(save + '% fewer tokens'),
+          )
+          totals.append(main, mini)
+          const spark = span('spark')
+          spark.setAttribute('aria-hidden', 'true')
+          for (const r of data) spark.append(create('i', r.over ? 'ignore' : r.revised ? 'ok' : ''))
+          card.replaceChildren(row, totals, spark)
+        }
+        $('contents').setAttribute('aria-checked', String(strict))
+        $('toggleState').textContent = strict
+          ? 'On · full grading rules'
+          : 'Off · replay without contents'
+        $('insight').className = 'insight' + (strict ? '' : ' weak')
+        $('insight').textContent = strict
+          ? 'With all checks on, the revised agents finish 16 tasks apart. Turn off the file content check to see how the gap changes.'
+          : 'Both revised agents would pass 24 of 32. Stripes show the extra passes from ignoring file contents. Direct replies still have to match.'
+      }
+      const controls = []
+      function buildMap() {
+        for (const [index, block] of blocks.entries()) {
+          const g = create('div', 'set')
+          const h = create('h3', '', block)
+          const cnt = span('', '')
+          cnt.id = 'count' + index
+          h.append(cnt)
+          const set = create('div', 'setButtons')
+          for (let i = index * 8; i < (index + 1) * 8; i++) {
+            const b = create('button', 'case')
+            b.addEventListener('click', () => choose(i, true))
+            set.append(b)
+            controls.push(b)
+          }
+          g.append(h, set)
+          $('map').append(g)
+        }
+      }
+      function updateMap() {
+        const data = tally(model)
+        const enabled = (k) =>
+          k === 'all' || data.some((s) => (k === 'changed' ? s.changed : s.result === k))
+        for (const o of $('filter').options) o.disabled = !enabled(o.value)
+        if (!enabled(filter)) filter = 'all'
+        $('filter').value = filter
+        active = []
+        for (let i = 0; i < tasks.length; i++) {
+          const s = data[i]
+          const keep = filter === 'all' || (filter === 'changed' ? s.changed : s.result === filter)
+          const b = controls[i]
+          if (keep) active.push(i)
+          b.disabled = !keep
+          b.className =
+            'case ' + (keep ? s.result : 'off') + (!strict && keep && s.changed ? ' flagged' : '')
+          b.replaceChildren(document.createTextNode(num(i)), span('', keep ? symbol[s.result] : ''))
+          b.setAttribute(
+            'aria-label',
+            num(i) +
+              ' ' +
+              headings[i] +
+              '. ' +
+              labels[s.result] +
+              (s.changed ? '. Affected by content check.' : ''),
+          )
+          b.title = headings[i] + ' · ' + labels[s.result]
+        }
+        for (let i = 0; i < blocks.length; i++) {
+          const x = data.slice(i * 8, i * 8 + 8)
+          $('count' + i).textContent =
+            x.filter((s) => s.earlier).length + ' → ' + x.filter((s) => s.revised).length + ' / 8'
+        }
+        $('focusCount').textContent = active.length + ' of ' + tasks.length + ' selectable'
+        $('hint').textContent =
+          filter === 'changed'
+            ? 'Earlier or revised outcome changes when the file content requirement is removed.'
+            : strict
+              ? 'Select a numbered task to inspect both versions.'
+              : 'An orange dot marks a change in at least one version.'
+        $('affected').textContent = filter === 'changed' ? 'Show all tasks' : 'Find a changed grade →'
+        if (!active.includes(focus)) focus = active[0]
+        $('prev').disabled = $('next').disabled = active.length < 2
+      }
+      function fact(text, cls = '') {
+        return create('td', cls, text)
+      }
+      function row(name, cells) {
+        const r = create('tr')
+        const h = create('th', '', name)
+        h.scope = 'row'
+        r.append(h, ...cells)
+        return r
+      }
+      function addFile(target, name, contents) {
+        const a = create('h3', '', name)
+        const b = create('pre', '', contents)
+        target.append(a, b)
+      }
+      function showTrace(states) {
+        const out = $('actions')
+        out.replaceChildren()
+        const table = create('table')
+        const head = create('thead')
+        head.append(row('Run metric', [fact('Earlier'), fact('Revised')]))
+        const body = create('tbody')
+        for (const [title, fn] of [
+          ['Input less cache', (r) => pretty(r.input - r.cache)],
+          ['Output', (r) => pretty(r.output)],
+          ['Wall time', (r) => r.elapsed.toFixed(1) + ' s'],
+          ['Tool actions', (r) => r.actions.length],
+          ['Raised errors', (r) => r.actions.filter((a) => a.error).length],
+        ]) {
+          body.append(
+            row(
+              title,
+              states.map((x) => fact(fn(x))),
+            ),
+          )
+        }
+        table.append(head, body)
+        out.append(table)
+        states.forEach((x, j) => {
+          let lines = x.actions.map(
+            (a, i) =>
+              num(i) +
+              '  ' +
+              a.action +
+              (a.review ? ' · review' : '') +
+              (a.blocked ? ' · blocked' : '') +
+              (a.error ? ' · ' + a.error : '') +
+              (a.decision ? ' · ' + a.decision : ''),
+          )
+          addFile(out, j ? 'Revised calls' : 'Earlier calls', lines.join('\n') || 'No tool call')
+        })
+        out.append(
+          create(
+            'p',
+            'note',
+            'These are recorded tool events. The file twin never executes model-generated scripts.',
+          ),
+        )
+      }
+      function updateCase() {
+        const task = tasks[focus],
+          rows = db.rows[model]
+        const before = rows.short[focus],
+          after = rows.bound[focus]
+        const seq = [before, after],
+          files = Object.keys(task.outputs).length > 0
+        const inputs = Object.entries(task.inputs)
+        for (const [i, b] of controls.entries()) {
+          if (i === focus) b.setAttribute('aria-current', 'true')
+          else b.removeAttribute('aria-current')
+        }
+        $('caseId').textContent = 'Task ' + num(focus) + ' / ' + names[model]
+        $('caseTitle').textContent = headings[focus]
+        $('task').textContent = task.task
+        const lines = $('checks')
+        lines.replaceChildren()
+        const predicate = (name, fn, ignored = false) => {
+          const cells = seq.map((x) => {
+            const pass = fn(x)
+            return fact((pass ? 'Pass' : 'Fail') + (ignored ? ' *' : ''), pass ? 'yes' : 'no')
+          })
+          lines.append(row(name, cells))
+        }
+        if (inputs.length) {
+          predicate('Inputs opened', (x) => x.grade.opened)
+          predicate('Inputs intact', (x) => x.grade.intact)
+        }
+        predicate(files ? 'Expected paths' : 'No extra files', (x) => x.grade.targets)
+        predicate(files ? 'File contents' : 'Exact reply', (x) => x.grade.content, !strict && files)
+        predicate('Clean finish', (x) => x.frames.done === 1 && !x.frames.error)
+        $('result').replaceChildren(
+          row(
+            strict ? 'Recorded grade' : 'Replay grade',
+            seq.map((x) => (grade(x, task, strict) ? fact('Pass', 'yes') : fact('Fail', 'no'))),
+          ),
+        )
+        const title = labels[mark(model, focus).result]
+        const note =
+          !strict && files
+            ? '* File content results are shown and excluded from this replay.'
+            : !files
+              ? 'Direct replies require an exact match in both modes.'
+              : after.grade.targets && !after.grade.content
+                ? 'The revised file set is complete. Its contents still fail a required check.'
+                : seq.some((r) => !r.grade.targets)
+                  ? 'The paths fail if a required file is missing or an extra file is present.'
+                  : seq.some((r) => !r.grade.content)
+                    ? 'The paths are correct. At least one file fails a content test.'
+                    : 'All expected files match in both versions.'
+        $('summary').textContent = title + '. ' + note
+        const answer = $('target')
+        answer.replaceChildren()
+        for (const [n, d] of inputs) addFile(answer, 'Input · ' + n, d)
+        for (const [n, [t, d]] of Object.entries(task.outputs)) {
+          const caption =
+            { bytes: 'exact bytes', line: 'single line', json: 'typed JSON', csv: 'CSV cells' }[t] || t
+          const value =
+            t === 'csv'
+              ? d.map((x) => JSON.stringify(x)).join('\n')
+              : t === 'json'
+                ? JSON.stringify(d, null, 2)
+                : JSON.stringify(d)
+          addFile(answer, n + ' · ' + caption, value)
+        }
+        if (task.answer != null) addFile(answer, 'Required answer', task.answer)
+        answer.append(
+          create(
+            'p',
+            'note',
+            'Targets are from the test fixture and were withheld from the model. Generated file contents were not retained.',
+          ),
+        )
+        showTrace(seq)
+        const params = new URLSearchParams({ model, task: task.name, check: strict ? 'on' : 'off' })
+        try {
+          history.replaceState(null, '', '#' + params.toString())
+        } catch {}
+      }
+      function choose(i, move) {
+        if (!active.includes(i)) return
+        if (i !== focus) {
+          $('truth').open = false
+          $('events').open = false
+        }
+        focus = i
+        updateCase()
+        if (move && window.matchMedia('(max-width:920px)').matches) {
+          $('caseTitle').focus({ preventScroll: true })
+          $('detail').scrollIntoView({ block: 'start' })
+        }
+      }
+      function redraw() {
+        updateScores()
+        updateMap()
+        updateCase()
+      }
+      for (const m of Object.keys(names)) {
+        $(m).addEventListener('click', () => {
+          model = m
+          redraw()
+        })
+      }
+      $('contents').addEventListener('click', () => {
+        strict = !strict
+        redraw()
+      })
+      $('affected').addEventListener('click', () => {
+        filter = filter === 'changed' ? 'all' : 'changed'
+        redraw()
+      })
+      $('filter').addEventListener('change', (e) => {
+        filter = e.target.value
+        redraw()
+      })
+      $('prev').addEventListener('click', () =>
+        choose(active[(active.indexOf(focus) + active.length - 1) % active.length]),
+      )
+      $('next').addEventListener('click', () =>
+        choose(active[(active.indexOf(focus) + 1) % active.length]),
+      )
+      $('back').addEventListener('click', () => {
+        controls[focus].focus({ preventScroll: true })
+        $('matrix').scrollIntoView({ block: 'start' })
+      })
+      $('map').addEventListener('keydown', (e) => {
+        const k = controls.indexOf(e.target)
+        if (k < 0) return
+        const step = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -8, ArrowDown: 8 }[e.key]
+        if (step) {
+          e.preventDefault()
+          let ix = k + step
+          while (ix >= 0 && ix < controls.length) {
+            if (active.includes(ix)) {
+              controls[ix].focus()
+              break
+            }
+            ix += step
+          }
+        }
+      })
+      for (const id of ['scope', 'method']) $(id).addEventListener('click', () => $('about').showModal())
+      $('close').addEventListener('click', () => $('about').close())
+      $('download').addEventListener('click', () => {
+        const a = create('a')
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }),
+        )
+        a.download = 'Datum-handoff-study.json'
+        a.href = url
+        a.click()
+        setTimeout(() => URL.revokeObjectURL(url), 10000)
+      })
+      buildMap()
+      redraw()
+    </script>
+  </body>
+</html>

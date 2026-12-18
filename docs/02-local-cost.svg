@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="head about"><title id="head">Correct handoffs against measured token usage</title><desc id="about">Each symbol covers all 32 authored tasks for one harness and model. Both newer configurations used fewer uncached tokens plus output tokens.</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#F3F3EB" stroke="none" stroke-width="1" rx="0"/>
+<rect x="70" y="50" width="23" height="23" fill="#076C5C" stroke="none" stroke-width="1" rx="0"/>
+<text x="111" y="69" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="start">DATUM   /   LOCAL EXPERIMENT</text>
+<text x="1528" y="69" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0.4" fill="#4F655E" text-anchor="end">02   /   MEASURED COST</text>
+<path d="M 70 96 L 1530 96" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="68" y="168" font-family="Arial, Helvetica, sans-serif" font-size="57" font-weight="700" letter-spacing="-1.8" fill="#082B28" text-anchor="start">Both models used fewer tokens on the same tasks.</text>
+<text x="70" y="214" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">32 authored problems per point. Changes combine several tool and prompt revisions. No official PLE scores.</text>
+<text x="129" y="288" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="start">CORRECT HANDOFFS   /   32</text>
+<path d="M 134.0 708.0 L 944 708.0" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="105" y="716.0" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="end">0</text>
+<path d="M 134.0 610.4 L 944 610.4" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="105" y="618.4" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="end">8</text>
+<path d="M 134.0 512.8 L 944 512.8" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="105" y="520.8" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="end">16</text>
+<path d="M 134.0 415.20000000000005 L 944 415.20000000000005" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="105" y="423.20000000000005" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="end">24</text>
+<path d="M 134.0 317.6 L 944 317.6" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="105" y="325.6" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="end">32</text>
+<path d="M 134.0 708.0 L 134.0 318" fill="none" stroke="#B7C8BC" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="134.0" y="747" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="middle">0</text>
+<path d="M 296.0 708.0 L 296.0 318" fill="none" stroke="#B7C8BC" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="296.0" y="747" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="middle">2k</text>
+<path d="M 458.0 708.0 L 458.0 318" fill="none" stroke="#B7C8BC" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="458.0" y="747" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="middle">4k</text>
+<path d="M 620.0 708.0 L 620.0 318" fill="none" stroke="#B7C8BC" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="620.0" y="747" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="middle">6k</text>
+<path d="M 782.0 708.0 L 782.0 318" fill="none" stroke="#B7C8BC" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="782.0" y="747" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="middle">8k</text>
+<path d="M 944.0 708.0 L 944.0 318" fill="none" stroke="#B7C8BC" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="944.0" y="747" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="middle">10k</text>
+<path d="M 134 708 L 944 708" fill="none" stroke="#082B28" stroke-width="2" stroke-dasharray="none"/>
+<text x="540" y="791" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="middle">Uncached input + output tokens per problem</text>
+<rect x="1020" y="272" width="510" height="510" fill="#082B28" stroke="none" stroke-width="1" rx="8"/>
+<text x="1056" y="320" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0.4" fill="#49D7AD" text-anchor="start">PAIR BY PROBLEM</text>
+<path d="M 1056 341 L 1494 341" fill="none" stroke="#416256" stroke-width="1" stroke-dasharray="none"/>
+<path d="M 836.3256875000001 500.6 L 686.0276562500001 427.40000000000003" fill="none" stroke="#076C5C" stroke-width="4" stroke-dasharray="none"/>
+<path d="M 686.0276562500001 427.40000000000003 L 710.9922603237295 428.7298659488585" fill="none" stroke="#076C5C" stroke-width="4" stroke-dasharray="none"/>
+<path d="M 686.0276562500001 427.40000000000003 L 702.4666759658694 446.23503731828686" fill="none" stroke="#076C5C" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="836.3256875000001" cy="500.6" r="10" fill="#F3F3EB" stroke="#076C5C" stroke-width="4"/>
+<circle cx="686.0276562500001" cy="427.40000000000003" r="12" fill="#076C5C" stroke="none" stroke-width="1"/>
+<text x="854.3256875000001" y="509.6" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" fill="#076C5C" text-anchor="start">17</text>
+<text x="666.0276562500001" y="435.40000000000003" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" fill="#076C5C" text-anchor="end">23</text>
+<text x="668.0276562500001" y="396.40000000000003" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="0" fill="#076C5C" text-anchor="end">Qwen</text>
+<text x="1056" y="386" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="0" fill="#FFFFFF" text-anchor="start">Qwen3.5 4B</text>
+<text x="1056" y="426" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" letter-spacing="0" fill="#B6CCC1" text-anchor="start">8 gained   /   2 lost</text>
+<text x="1056" y="465" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" fill="#FFFFFF" text-anchor="start">8,671 to 6,815 tokens</text>
+<text x="1494" y="465" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" letter-spacing="0" fill="#49D7AD" text-anchor="end">-21.4%</text>
+<path d="M 1056 504 L 1494 504" fill="none" stroke="#416256" stroke-width="1" stroke-dasharray="none"/>
+<path d="M 490.67590625 659.2 L 456.1775 622.6" fill="none" stroke="#B23D22" stroke-width="4" stroke-dasharray="none"/>
+<path d="M 456.1775 622.6 L 479.0559270666467 632.6785700848944" fill="none" stroke="#B23D22" stroke-width="4" stroke-dasharray="none"/>
+<path d="M 456.1775 622.6 L 464.88712999868585 646.0337864052311" fill="none" stroke="#B23D22" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="490.67590625" cy="659.2" r="10" fill="#F3F3EB" stroke="#B23D22" stroke-width="4"/>
+<circle cx="456.1775" cy="622.6" r="12" fill="#B23D22" stroke="none" stroke-width="1"/>
+<text x="508.67590625" y="668.2" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" fill="#B23D22" text-anchor="start">4</text>
+<text x="436.1775" y="630.6" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="0" fill="#B23D22" text-anchor="end">7</text>
+<text x="438.1775" y="591.6" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="0" fill="#B23D22" text-anchor="end">Granite</text>
+<text x="1056" y="562" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="0" fill="#FFFFFF" text-anchor="start">Granite 4.0 Micro</text>
+<text x="1056" y="602" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" letter-spacing="0" fill="#B6CCC1" text-anchor="start">3 gained   /   0 lost</text>
+<text x="1056" y="641" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" fill="#FFFFFF" text-anchor="start">4,403 to 3,978 tokens</text>
+<text x="1494" y="641" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" letter-spacing="0" fill="#49D7AD" text-anchor="end">-9.7%</text>
+<circle cx="1066" cy="736" r="9" fill="#082B28" stroke="#FFFFFF" stroke-width="3"/>
+<text x="1090" y="744" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" letter-spacing="0" fill="#B6CCC1" text-anchor="start">Earlier</text>
+<circle cx="1256" cy="736" r="10" fill="#49D7AD" stroke="none" stroke-width="1"/>
+<text x="1280" y="744" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" letter-spacing="0" fill="#B6CCC1" text-anchor="start">Revised</text>
+<path d="M 70 817 L 1530 817" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="861" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Tokenizers differ. Compare within a model. Token counts are a proxy for compute.</text>
+<text x="1530" y="861" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="end">AUTHORED TASKS ONLY</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="head about"><title id="head">From requirement to checked delivery</title><desc id="about">The build phase uses separate observation, constraint and delivery tools. A fresh inspection can request repair. Unverified results remain uncertain.</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#F3F3EB" stroke="none" stroke-width="1" rx="0"/>
+<rect x="70" y="50" width="23" height="23" fill="#076C5C" stroke="none" stroke-width="1" rx="0"/>
+<text x="111" y="69" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="start">DATUM   /   SYSTEM</text>
+<text x="1528" y="69" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" letter-spacing="0.4" fill="#4F655E" text-anchor="end">01   /   ARCHITECTURE</text>
+<path d="M 70 96 L 1530 96" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="68" y="168" font-family="Arial, Helvetica, sans-serif" font-size="57" font-weight="700" letter-spacing="-1.8" fill="#082B28" text-anchor="start">A check can pass on the wrong specification.</text>
+<text x="70" y="214" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Keep the evidence, the rule and the delivered file separate. Inspect all three again before closing the task.</text>
+<rect x="70" y="281" width="332" height="317" fill="#FFFFFF" stroke="#B7C8BC" stroke-width="2" rx="8"/>
+<rect x="70" y="281" width="332" height="8" fill="#076C5C" stroke="none" stroke-width="1" rx="0"/>
+<text x="92" y="334" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="start">01</text>
+<text x="92" y="388" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#082B28" text-anchor="start">Observe</text>
+<text x="92" y="431" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Assignment and references</text>
+<text x="92" y="463" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Text, drawings, workbooks</text>
+<path d="M 92 491 L 380 491" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="92" y="532" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="start">Source location</text>
+<text x="92" y="564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="start">Verbatim excerpt</text>
+<path d="M 402 438 L 444 438" fill="none" stroke="#076C5C" stroke-width="3" stroke-dasharray="none"/>
+<path d="M431 428 l12 10 -12 10" stroke="#076C5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="446" y="281" width="332" height="317" fill="#FFFFFF" stroke="#B7C8BC" stroke-width="2" rx="8"/>
+<rect x="446" y="281" width="332" height="8" fill="#076C5C" stroke="none" stroke-width="1" rx="0"/>
+<text x="468" y="334" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="start">02</text>
+<text x="468" y="388" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#082B28" text-anchor="start">Specify</text>
+<text x="468" y="431" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Unit and inequality</text>
+<text x="468" y="463" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Individual or combined</text>
+<path d="M 468 491 L 756 491" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="468" y="532" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="start">Bound to source</text>
+<text x="468" y="564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="start">Scope chosen by model</text>
+<path d="M 778 438 L 820 438" fill="none" stroke="#076C5C" stroke-width="3" stroke-dasharray="none"/>
+<path d="M807 428 l12 10 -12 10" stroke="#076C5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="822" y="281" width="332" height="317" fill="#FFFFFF" stroke="#B7C8BC" stroke-width="2" rx="8"/>
+<rect x="822" y="281" width="332" height="8" fill="#076C5C" stroke="none" stroke-width="1" rx="0"/>
+<text x="844" y="334" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="start">03</text>
+<text x="844" y="388" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#082B28" text-anchor="start">Construct</text>
+<text x="844" y="431" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Compute in the task</text>
+<text x="844" y="463" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Stage candidate bytes</text>
+<path d="M 844 491 L 1132 491" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="844" y="532" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="start">Paths and formats</text>
+<text x="844" y="564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="start">Acceptance checks</text>
+<path d="M 1154 438 L 1196 438" fill="none" stroke="#076C5C" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1183 428 l12 10 -12 10" stroke="#076C5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="1198" y="281" width="332" height="317" fill="#FFFFFF" stroke="#B7C8BC" stroke-width="2" rx="8"/>
+<rect x="1198" y="281" width="332" height="8" fill="#B23D22" stroke="none" stroke-width="1" rx="0"/>
+<text x="1220" y="334" font-family="Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700" letter-spacing="0.4" fill="#B23D22" text-anchor="start">04</text>
+<text x="1220" y="388" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#082B28" text-anchor="start">Read back</text>
+<text x="1220" y="431" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Reopen the destination</text>
+<text x="1220" y="463" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Compare the actual bytes</text>
+<path d="M 1220 491 L 1508 491" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="1220" y="532" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="start">Checked delivery</text>
+<text x="1220" y="564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0" fill="#082B28" text-anchor="start">Or return a defect</text>
+<rect x="446" y="669" width="1084" height="100" fill="#082B28" stroke="none" stroke-width="1" rx="8"/>
+<text x="476" y="713" font-family="Consolas, 'Liberation Mono', monospace" font-size="24" font-weight="700" letter-spacing="0.4" fill="#49D7AD" text-anchor="start">REVIEW</text>
+<text x="626" y="711" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="0" fill="#FFFFFF" text-anchor="start">Fresh transcript. Read-only inspection. Limited repair budget.</text>
+<text x="626" y="745" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" letter-spacing="0" fill="#B6CCC1" text-anchor="start">A verified candidate can be restored if an attempted fix fails.</text>
+<path d="M1364 599 V668 M1353 656 L1364 667 1375 656" stroke="#076C5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<path d="M446 719 H236 V601 M225 613 L236 601 247 613" stroke="#076C5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="82" y="681" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="start">RECHECK</text>
+<path d="M 70 817 L 1530 817" fill="none" stroke="#B7C8BC" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="861" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" letter-spacing="0" fill="#4F655E" text-anchor="start">Atomic replacement applies per file. A successful readback establishes byte agreement, without certifying the design.</text>
+<text x="1530" y="861" font-family="Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" letter-spacing="0.4" fill="#076C5C" text-anchor="end">DATUM  /  ENGINEERING AGENTS</text>
+</svg>

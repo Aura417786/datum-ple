@@ -107,6 +107,82 @@ def quantity(expression, unit=""):
         ) from e
 
 
+def named_neighbor(project, target):
+    """Only an explicitly mentioned peer of an existing short-route file.
+
+    No discovery of missing paths. The model must ask for the exact name.
+    A manual plan or an unrelated directory never changes through this path.
+    """
+    parent, name = target.rsplit("/", 1)
+    if any(p.rsplit("/", 1)[0] != parent for p in project.contract.paths.values()):
+        return False
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,119}\.[A-Za-z0-9]{1,10}", name):
+        return False
+    instruction = project.session.instruction
+    if not isinstance(instruction, str) or len(instruction) > 36000:
+        return False
+    choices = [target, name]
+    start = project.session.workdir.rstrip("/") + "/"
+    if target.startswith(start):
+        choices.append(target[len(start) :])
+    expr = (
+        r"(?<![\w./-])(?:"
+        + "|".join(re.escape(v) for v in choices)
+        + r")(?![\w/-]|\.\w)"
+    )
+    match = False
+    for line in re.split(r"(?<=[.!?;])\s+|\n+", instruction):
+        if not re.search(expr, line):
+            continue
+        if re.search(
+            r"\b(omit|avoid|not|except|without|exclude|never|forbid|forbidden|don't|obsolete|deprecated|previous|formerly|example|discard|skip|input|original|instead|optional)\b",
+            line,
+            re.I,
+        ):
+            return False
+        match = True
+    return match
+
+
+async def supplement(project, extra):
+    old = project.contract
+    if not (
+        project.winner
+        and not project.pending
+        and old.mark == getattr(project, "quick_mark", None)
+        and not old.rules
+        and not old.goal
+        and not old.script
+        and len(old.paths) + len(extra) <= 40
+        and all(named_neighbor(project, p) for p in extra)
+    ):
+        raise FormatError(
+            "Use plan(extend=true) to add explicit output files, then offer all files. Use reuse=true on unchanged ones."
+        )
+    files = [
+        dict(key=f"file{i}", path=p) for i, p in enumerate(extra, len(old.paths) + 1)
+    ]
+    batch = [dict(key=k, reuse=True) for k in old.paths]
+    batch.extend({"key": v["key"], "content": extra[v["path"]]} for v in files)
+    # Extend and recheck as one operation for this caller. A failed proposal
+    # cannot loosen an existing constraint or silently change a prior handoff.
+    previous = project.winner
+    answer = project.session.final_message
+    await project.plan(files, extend=True)
+    try:
+        result = await project.offer(batch)
+        if result["action"] == "publish":
+            project.quick_mark = project.contract.mark
+            result["reused"] = list(old.paths.values())
+        return result
+    finally:
+        if project.winner is previous:
+            project.contract = old
+            project.quick_mark = old.mark
+            if not project.issue:
+                project.session.final_message = answer
+
+
 _ABSENT = object()
 
 
@@ -134,6 +210,7 @@ async def deliver(project: Project, path, content, revision="", also=_ABSENT):
         absolute[target] = text
     if sum(map(len, absolute.values())) > 500000:
         raise FormatError("use scratch and offer for large files")
+    automatic = not project.contract
     if not project.contract:
         await project.plan(
             [
@@ -142,11 +219,16 @@ async def deliver(project: Project, path, content, revision="", also=_ABSENT):
             ]
         )
     targets = project.contract.paths
+    if set(absolute).isdisjoint(targets.values()) and project.winner:
+        return await supplement(project, absolute)
     if set(absolute) != set(targets.values()):
         raise FormatError(
             "Another target is planned. Supply every declared file with deliver and also, or use offer."
         )
-    return await project.offer(
+    result = await project.offer(
         [{"key": key, "content": absolute[target]} for key, target in targets.items()],
         revision=revision,
     )
+    if automatic and result["action"] == "publish":
+        project.quick_mark = project.contract.mark
+    return result

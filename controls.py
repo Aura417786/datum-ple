@@ -83,7 +83,7 @@ def help_set(limited=False):
     return read + [
         _tool(
             "deliver",
-            "Publish a complete text, JSON or CSV delivery. First file uses path and exact UTF-8 content, no Markdown fences. Put ALL remaining files in also as path/content objects in the SAME call. No overwriting preexisting files.",
+            "Publish a complete text, JSON or CSV delivery. First file uses path and exact UTF-8 content, no Markdown fences. Put ALL remaining files in also as path/content objects in the SAME call. You can add a previously omitted, explicitly named neighboring file in another call. No overwriting preexisting files.",
             {
                 "path": S,
                 "content": S,

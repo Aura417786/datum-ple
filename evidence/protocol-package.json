@@ -1,0 +1,89 @@
+{
+  "scope": "Loopback HTTP/SSE + WebSocket with scripted replies. Local task file emulator. No Docker, challenge data or official grading.",
+  "official_frame_parser": true,
+  "cases": [
+    {
+      "case": "revise",
+      "frame_counts": {
+        "done": 1,
+        "exec": 5,
+        "log": 8,
+        "read_file": 2,
+        "usage": 9,
+        "write_file": 4
+      },
+      "model_requests": 9,
+      "publish_count": 2,
+      "readback_sha256": "811a44bbf2e1390bc71035f12e9fe5fb5188e9d01d32fd46f6c60c75692e713b",
+      "cancel_seconds": null,
+      "elapsed_seconds": 0.5398
+    },
+    {
+      "case": "interrupted",
+      "frame_counts": {
+        "done": 1,
+        "exec": 3,
+        "log": 4,
+        "read_file": 1,
+        "usage": 4,
+        "write_file": 3
+      },
+      "model_requests": 5,
+      "publish_count": 1,
+      "readback_sha256": "811a44bbf2e1390bc71035f12e9fe5fb5188e9d01d32fd46f6c60c75692e713b",
+      "cancel_seconds": null,
+      "elapsed_seconds": 2.4513
+    },
+    {
+      "case": "applications",
+      "frame_counts": {
+        "done": 1,
+        "exec": 3,
+        "http": 5,
+        "log": 4,
+        "read_file": 1,
+        "usage": 7,
+        "write_file": 3
+      },
+      "model_requests": 7,
+      "publish_count": 1,
+      "readback_sha256": "66f8d1353a751c3190583bebc9b7f8b76456068019c11b7b0e8e927829e66eb7",
+      "cancel_seconds": null,
+      "elapsed_seconds": 0.4214
+    },
+    {
+      "case": "bad_contract",
+      "frame_counts": {
+        "done": 1,
+        "exec": 3,
+        "log": 5,
+        "read_file": 1,
+        "usage": 6,
+        "write_file": 3
+      },
+      "model_requests": 6,
+      "publish_count": 1,
+      "readback_sha256": "811a44bbf2e1390bc71035f12e9fe5fb5188e9d01d32fd46f6c60c75692e713b",
+      "cancel_seconds": null,
+      "elapsed_seconds": 0.3891
+    },
+    {
+      "case": "cancel",
+      "frame_counts": {
+        "done": 1,
+        "exec": 2,
+        "log": 2,
+        "read_file": 1,
+        "usage": 2,
+        "write_file": 3
+      },
+      "model_requests": 3,
+      "publish_count": 1,
+      "readback_sha256": "811a44bbf2e1390bc71035f12e9fe5fb5188e9d01d32fd46f6c60c75692e713b",
+      "cancel_seconds": 2.012,
+      "elapsed_seconds": 2.3791
+    }
+  ],
+  "kit_protocol_sha256": "cbf8200aa1f3f807ad0dee02cb3ed67ea08363417c5832bade69bbc22313fa23",
+  "submitted_model": "google-cloud/claude-opus-5-5"
+}
