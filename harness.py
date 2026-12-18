@@ -14,7 +14,8 @@ from bundle import FormatError
 from controls import Console, clip, help_set
 from delivery import Project, packed
 from gateway import ContextFull, CutOff, Endpoint, Gateway, GatewayError, Rejected
-from guide import REPAIR, REVIEW, SYSTEM
+from guide import NUMBER, REPAIR, REVIEW, SYSTEM
+from quick import integer_only
 
 
 @dataclass(frozen=True)
@@ -308,7 +309,22 @@ class Run:
             else SYSTEM + ("\n\n" + REPAIR if phase == "repair" else "")
         )
         tools = help_set(limited)
-        note = Notebook(system, self._brief(phase, findings))
+        single = (
+            phase == "build"
+            and not self.desk.apps.servers
+            and integer_only(self.s.instruction)
+        )
+        retried_shape = False
+        if single:
+            tools = [
+                v
+                for v in tools
+                if v["function"]["name"] in ("quantity", "compute", "inspect")
+            ]
+            system = NUMBER
+        note = Notebook(
+            system, self.s.instruction if single else self._brief(phase, findings)
+        )
         size = self.p.window
         force = False
         compacted = 0
@@ -465,6 +481,23 @@ class Run:
                     ]
                 )
                 nudged = True
+                continue
+            if (
+                single
+                and not retried_shape
+                and remaining > 0
+                and not re.fullmatch(r"[+-]?[0-9]+", answer.text.strip())
+            ):
+                retried_shape = True
+                note.append(
+                    [
+                        answer.message(),
+                        {
+                            "role": "user",
+                            "content": "The reply is not a single integer. Recheck the quantity and return only its integer digits, with a sign if needed. If the brief is indeterminate state the gap.",
+                        },
+                    ]
+                )
                 continue
             return answer.text.strip()
         return ""

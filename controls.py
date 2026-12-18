@@ -10,6 +10,7 @@ import secrets
 import shlex
 
 import taskbridge
+from bounds import compile_limits, limits
 from bundle import FormatError, proof_path
 from delivery import Project, packed
 from documents import view
@@ -65,14 +66,14 @@ def help_set(limited=False):
         ),
         _tool(
             "status",
-            "See declared constraints, previous trials and exact delivery paths. verify=true rehashes live files.",
-            {"verify": B},
+            "See declared constraints, previous trials and exact delivery paths. verify=true rehashes live files. Set limits to brief or an observed source ID to list candidate dimensional constraints.",
+            {"verify": B, "limits": S},
         ),
     ]
     read.append(
         _tool(
             "quantity",
-            'Calculate or convert a number without running code. Use Q(3,"m"), Q(25,"cm"), * / + - **, sqrt, min, max. Set unit for dimensional answers, e.g. unit="cm" or "m/s". No files. Returns value as decimal text.',
+            'Compute arithmetic with unit conversion. Example expression: (3 m - 20 cm) / 2 and unit: cm. Bare arithmetic needs no unit. Also supports Q(3,"m"), **, sqrt, min, max. Returns a decimal string.',
             {"expression": S, "unit": S},
             ["expression"],
         )
@@ -82,8 +83,13 @@ def help_set(limited=False):
     return read + [
         _tool(
             "deliver",
-            "Publish ONE complete text, JSON or CSV file directly. Give final path and exact content as literal UTF-8, no Markdown fences. Creates a one-file plan if needed. Never overwrites a preexisting file. For multiple files use plan and offer.",
-            {"path": S, "content": S, "revision": S},
+            "Publish a complete text, JSON or CSV delivery. First file uses path and exact UTF-8 content, no Markdown fences. Put ALL remaining files in also as path/content objects in the SAME call. No overwriting preexisting files.",
+            {
+                "path": S,
+                "content": S,
+                "revision": S,
+                "also": _list(_obj({"path": S, "content": S}, ["path", "content"])),
+            },
             ["path", "content"],
         ),
         _tool(
@@ -110,7 +116,7 @@ def help_set(limited=False):
         ),
         _tool(
             "plan",
-            "Declare exact final files. Keys are short aliases. Optional hard rules need an exact observed quote. Optional verify script runs on evaluator with JSON alias-to-path map in sys.argv[1]. Its last stdout line must be JSON mapping each checks id to true or a failure string. Optional objective compares measured bytes. Use extend=true with new files or rules only to add missing work.",
+            "Declare exact final files. Keys are short aliases. Optional limits bind status receipts to fields such as list#/mass. Supply unit of bare cells if different. Optional hard rules need an exact observed quote. Optional verify script runs on evaluator with JSON alias-to-path map in sys.argv[1]. Its last stdout line must be JSON mapping each checks id to true or a failure string. Optional objective compares measured bytes. Use extend=true with new files or rules only to add missing work.",
             {
                 "files": _list(_obj({"key": S, "path": S}, ["key", "path"])),
                 "rules": _list(
@@ -122,6 +128,9 @@ def help_set(limited=False):
                 "objective": _obj(
                     {"goal": {"type": "string", "enum": ["min", "max"]}, "formula": S},
                     ["goal", "formula"],
+                ),
+                "limits": _list(
+                    _obj({"receipt": S, "field": S, "unit": S}, ["receipt", "field"])
                 ),
                 "script": S,
                 "checks": _list(S),
@@ -414,6 +423,8 @@ class Console:
             return await self._inspect(**args)
         if name == "status":
             data = self.project.state()
+            if "limits" in args:
+                data["limits"] = limits(self.project.book, args["limits"])
             if args.get("verify"):
                 data["disk"] = await self.project.readback()
             return data, None
@@ -424,6 +435,14 @@ class Console:
         if name == "plan":
             if args.get("script"):
                 allow(args["script"])
+            if "limits" in args:
+                args = args.copy()
+                ordinary = args.pop("rules", [])
+                if not isinstance(ordinary, list):
+                    raise FormatError("rules must be a list")
+                args["rules"] = ordinary + compile_limits(
+                    self.project.book, args.pop("limits")
+                )
             return await self.project.plan(**args), None
         if name == "offer":
             return await self.project.offer(**args), None
