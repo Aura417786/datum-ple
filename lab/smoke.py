@@ -171,7 +171,17 @@ async def run_one(case, model, port, api):
     final = ""
     errors = 0
     original = Console.use
-    allowed = {"plan", "offer", "inspect", "status", "compute", "scratch", "apps"}
+    allowed = {
+        "plan",
+        "offer",
+        "inspect",
+        "status",
+        "compute",
+        "scratch",
+        "apps",
+        "quantity",
+        "deliver",
+    }
 
     async def note(self, name, args, limited=False):
         record = {
@@ -181,7 +191,7 @@ async def run_one(case, model, port, api):
         actions.append(record)
         try:
             result, pic = await original(self, name, args, limited)
-            if name == "offer":
+            if name in ("offer", "deliver"):
                 record.update(
                     decision=result.get("action"),
                     violations=len(result.get("fail", {})),

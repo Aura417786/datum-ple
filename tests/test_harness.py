@@ -80,7 +80,7 @@ class Flow(unittest.IsolatedAsyncioTestCase):
         )
         self.assertEqual(len(gateway.actions), 0)
         self.assertNotIn("Alpha-memo", gateway.history[3][0])
-        self.assertEqual(set(gateway.history[3][1]), {"status", "inspect"})
+        self.assertEqual(set(gateway.history[3][1]), {"status", "inspect", "quantity"})
         self.assertIn("alternate lot", gateway.history[5][0])
         self.assertNotIn("Private test watermark", "".join(s.logs))
 

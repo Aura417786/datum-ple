@@ -147,6 +147,7 @@ class Stub:
                     assert "Initial cost 18." not in text
                     assert {t["function"]["name"] for t in request["tools"]} == {
                         "inspect",
+                        "quantity",
                         "status",
                     }
                     self.reviewed = True

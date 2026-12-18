@@ -120,15 +120,26 @@ class DeskTests(unittest.IsolatedAsyncioTestCase):
         ):
             with self.assertRaises(FormatError):
                 await self.c.use("compute", params)
-        for forbidden in ("compute", "scratch", "plan", "offer"):
+        for forbidden in ("compute", "scratch", "plan", "offer", "deliver"):
             with self.assertRaises(FormatError):
                 await self.c.use(forbidden, {}, limited=True)
 
     async def test_tool_shape(self):
         self.assertEqual(
             {r["function"]["name"] for r in help_set(False)},
-            {"plan", "offer", "inspect", "compute", "scratch", "apps", "status"},
+            {
+                "plan",
+                "offer",
+                "inspect",
+                "compute",
+                "scratch",
+                "apps",
+                "status",
+                "quantity",
+                "deliver",
+            },
         )
         self.assertEqual(
-            {r["function"]["name"] for r in help_set(True)}, {"inspect", "status"}
+            {r["function"]["name"] for r in help_set(True)},
+            {"inspect", "status", "quantity"},
         )

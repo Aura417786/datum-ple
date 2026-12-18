@@ -191,7 +191,11 @@ class Run:
                 findings, 7800
             )
             suffix += "\nCurrent state:\n" + clip(packed(self.project.state()), 11500)
-        return brief + suffix
+        return (
+            (suffix.strip() + "\n\nAssignment\n" + brief)
+            if phase == "build"
+            else brief + suffix
+        )
 
     def _state(self):
         return packed(
@@ -219,7 +223,7 @@ class Run:
                 ):
                     args = dict(args, image=False)
                 result, screenshot = await self.desk.use(call.name, args, limited)
-                if call.name == "offer":
+                if call.name in ("deliver", "offer"):
                     await self._progress(phase, result["action"])
                 if call.name == "apps" and result.get("source"):
                     self.last_tools.append(

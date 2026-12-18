@@ -13,6 +13,7 @@ import taskbridge
 from bundle import FormatError, proof_path
 from delivery import Project, packed
 from documents import view
+from quick import deliver, quantity
 
 
 def _obj(props, req=()):
@@ -68,9 +69,23 @@ def help_set(limited=False):
             {"verify": B},
         ),
     ]
+    read.append(
+        _tool(
+            "quantity",
+            'Calculate or convert a number without running code. Use Q(3,"m"), Q(25,"cm"), * / + - **, sqrt, min, max. Set unit for dimensional answers, e.g. unit="cm" or "m/s". No files. Returns value as decimal text.',
+            {"expression": S, "unit": S},
+            ["expression"],
+        )
+    )
     if limited:
         return read
     return read + [
+        _tool(
+            "deliver",
+            "Publish ONE complete text, JSON or CSV file directly. Give final path and exact content as literal UTF-8, no Markdown fences. Creates a one-file plan if needed. Never overwrites a preexisting file. For multiple files use plan and offer.",
+            {"path": S, "content": S, "revision": S},
+            ["path", "content"],
+        ),
         _tool(
             "compute",
             "Provide one of python or shell for the offline TASK container. The cwd is the project. Read only project inputs, write calculation files only under $DATUM. No outside access, secrets, background jobs, grader, tests or past submissions. Check exit_code and truncation.",
@@ -393,6 +408,8 @@ class Console:
         self.calls += 1
         if not isinstance(args, dict):
             raise FormatError("expected object arguments")
+        if name == "quantity":
+            return quantity(**args), None
         if name == "inspect":
             return await self._inspect(**args)
         if name == "status":
@@ -402,6 +419,8 @@ class Console:
             return data, None
         if limited:
             raise FormatError("the reviewer can only inspect the existing handoff")
+        if name == "deliver":
+            return await deliver(self.project, **args), None
         if name == "plan":
             if args.get("script"):
                 allow(args["script"])
