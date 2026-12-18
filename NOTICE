@@ -1,0 +1,9 @@
+Datum
+Copyright 2026 Datum contributors
+
+taskbridge.py is unmodified from the PLE submission kit, Copyright 2026 Google LLC.
+Source https://github.com/google-research/ple/blob/5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2/sample_submissions/plan-verify/taskbridge.py
+SHA-256 2f15766091ff1be44d58128d690177c7756c75e06650a46f706533e6b31b12a6
+The Apache License 2.0 in LICENSE covers the software.
+Original documentation is licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Third-party dependencies installed separately keep their respective licenses.
